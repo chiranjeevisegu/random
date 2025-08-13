@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>😏 Welcome</title>
+  <style>
+    :root{
+      --bg1:#0b0c17;--bg2:#171a2e;--bg3:#281f4b;--text:#eef0f6;--muted:#aab0c2;
+      --accent:#ff4f81;--accent2:#8b5cf6;--glass:rgba(255,255,255,.06);--border:rgba(255,255,255,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;
+      color:var(--text);
+      background:radial-gradient(1200px 800px at 50% 100%,var(--bg3) 0%,var(--bg2) 40%,var(--bg1) 100%);
+      overflow:hidden;
+    }
+
+    /* --- Subtle animated gradient halo --- */
+    .halo{
+      position:fixed;inset:0;pointer-events:none;z-index:0;filter:blur(60px) saturate(120%);
+      background:conic-gradient(from 180deg at 50% 60%, var(--accent), var(--accent2), #33c3f0, var(--accent));
+      opacity:.12;animation:spin 20s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(1turn)}}
+
+    /* --- Particle sprinkles --- */
+    .sparks{position:fixed;inset:0;pointer-events:none;z-index:1;}
+    .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:white;opacity:.15;animation:float 12s linear infinite;}
+    @keyframes float{0%{transform:translateY(100vh) translateX(0)}100%{transform:translateY(-10vh) translateX(40px)}}
+
+    /* --- Center stage --- */
+    .stage{position:relative;z-index:2;height:100%;display:grid;place-items:center;padding:24px}
+
+    /* --- Glassy modal --- */
+    #popup{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);z-index:3}
+    .popup-box{
+      width:min(92vw,460px);
+      background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));
+      border:1px solid var(--border);
+      border-radius:20px;padding:28px 24px;box-shadow:0 30px 80px rgba(0,0,0,.55);
+      text-align:center;transform-origin:50% 60%;animation:pop 520ms cubic-bezier(.2,.9,.2,1) both;
+    }
+    .title{font-size:22px;margin:0 0 6px}
+    .sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+    .cta{display:inline-grid;grid-auto-flow:column;gap:10px;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;border:1px solid var(--border);background:var(--glass);color:var(--text);font-weight:700;letter-spacing:.2px;cursor:pointer;transition:transform .15s ease, background .25s ease, box-shadow .25s ease}
+    .cta:hover{transform:translateY(-2px);background:rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .ping{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,79,129,.8);animation:ping 1.5s infinite}
+    @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,79,129,.9)}70%{box-shadow:0 0 0 16px rgba(255,79,129,0)}100%{box-shadow:0 0 0 0 rgba(255,79,129,0)}}
+    @keyframes pop{0%{transform:scale(.8) translateY(16px);opacity:0}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+
+    /* --- Hand + effects --- */
+    .hand-wrap{position:relative;display:none;place-items:center}
+    .burst{position:absolute;inset:auto;left:50%;top:55%;transform:translate(-50%,-50%) scale(.2);width:min(90vmin,620px);height:min(90vmin,620px);border-radius:50%;background:radial-gradient(closest-side, rgba(255,255,255,.25), rgba(255,255,255,0));filter:blur(6px);opacity:0}
+    .hand{font-size:clamp(160px,28vw,420px);line-height:1;filter:drop-shadow(0 30px 60px rgba(0,0,0,.65));transform:translateY(140%) rotate(-6deg) scale(.92);opacity:0;user-select:none}
+
+    .replay{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;opacity:0;pointer-events:none}
+    .replay button{padding:10px 14px;border-radius:999px;border:1px solid var(--border);background:var(--glass);color:var(--text);font-weight:600;backdrop-filter:blur(6px);cursor:pointer}
+
+    /* --- Motion --- */
+    .enter .hand{animation:rise 900ms cubic-bezier(.2,.9,.2,1) forwards, wobble 1200ms ease-out 900ms both}
+    .enter .burst{animation:burst 900ms cubic-bezier(.2,.9,.2,1) forwards}
+    .enter .replay{animation:fadein .8s ease 1.2s forwards}
+
+    @keyframes rise{0%{transform:translateY(140%) rotate(-6deg) scale(.92);opacity:0}70%{transform:translateY(-4%) rotate(2deg) scale(1.04);opacity:1}100%{transform:translateY(0) rotate(0) scale(1);opacity:1}}
+    @keyframes wobble{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(2%) rotate(-2deg)}50%{transform:translateY(0) rotate(1deg)}75%{transform:translateY(1%) rotate(-1deg)}100%{transform:translateY(0) rotate(0)}}
+    @keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}60%{opacity:.75}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+    @keyframes fadein{to{opacity:1}}
+
+    /* --- Respect reduced-motion users --- */
+    @media (prefers-reduced-motion: reduce){
+      .halo{animation:none}
+      .spark{animation:none}
+      .enter .hand,.enter .burst{animation:none}
+      .hand{transform:none;opacity:1}
+      #popup{background:rgba(0,0,0,.6)}
+    }
+  </style>
+</head>
+<body>
+  <!-- background visuals -->
+  <div class="halo"></div>
+  <div class="sparks" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- Modal -->
+    <div id="popup" role="dialog" aria-modal="true" aria-labelledby="hdr" aria-describedby="sub">
+      <div class="popup-box">
+        <h1 id="hdr" class="title">Click here bro</h1>
+        <p id="sub" class="sub">Tap to reveal the surprise.</p>
+        <button id="go" class="cta" aria-label="Reveal">
+          <span class="ping" aria-hidden="true"></span>
+          <span>Click</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hand + burst -->
+    <div id="show" class="hand-wrap">
+      <div class="burst" aria-hidden="true"></div>
+      <div class="hand" role="img" aria-label="rude hand gesture">🖕</div>
+    </div>
+
+    <!-- Replay -->
+    <div class="replay" id="replay">
+      <button type="button" aria-label="Replay animation">Replay</button>
+    </div>
+  </main>
+
+  <script>
+    // particles
+    const container=document.querySelector('.sparks');
+    for(let i=0;i<50;i++){
+      const s=document.createElement('div');
+      s.className='spark';
+      s.style.left=Math.random()*100+'vw';
+      s.style.animationDuration=(8+Math.random()*8)+'s';
+      s.style.animationDelay=(-Math.random()*12)+'s';
+      s.style.opacity=(.08+Math.random()*.18).toFixed(2);
+      container.appendChild(s);
+    }
+
+    const popup=document.getElementById('popup');
+    const go=document.getElementById('go');
+    const wrap=document.getElementById('show');
+    const replay=document.getElementById('replay');
+
+    function reveal(){
+      // hide popup
+      popup.style.display='none';
+      // show hand section  
+      wrap.style.display='grid';
+      // trigger anim
+      wrap.classList.remove('enter');
+      void wrap.offsetWidth; // reflow
+      wrap.classList.add('enter');
+      // enable replay after shown
+      replay.style.pointerEvents='auto';
+      // mobile haptic if supported
+      if(navigator.vibrate){navigator.vibrate([20,40,20]);}
+    }
+
+    function resetAndPlay(){
+      wrap.classList.remove('enter');
+      void wrap.offsetWidth;
+      wrap.classList.add('enter');
+    }
+
+    go.addEventListener('click', reveal);
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Enter' && popup.style.display!=='none'){ reveal(); }});
+    replay.querySelector('button').addEventListener('click', resetAndPlay);
+  </script>
+</body>
+</html>
